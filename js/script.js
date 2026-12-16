@@ -273,7 +273,31 @@ const COMPUTATION_PROJECTS = {
     ]
   },
   'swiss-quadrille': { name: 'Swiss Quadrille', photos: [] },
-  'deux-pointe': { name: 'Deux Pointe', photos: [] },
+  'deux-pointe': {
+    name: 'Deux Pointe',
+    photos: [
+      { src: 'images/samples/deux-pointe-computation/pricelist.jpg', caption: 'Price List' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b1-l7.jpg', caption: 'Duetto Primo — Blk/Lot 001-007' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b1-l8.jpg', caption: 'Duetto Primo — Blk/Lot 001-008' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b1-l9.jpg', caption: 'Duetto Primo — Blk/Lot 001-009' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b1-l10.jpg', caption: 'Duetto Primo — Blk/Lot 001-010' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b3-l2.jpg', caption: 'Duetto Primo — Blk/Lot 003-002' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b3-l3.jpg', caption: 'Duetto Primo — Blk/Lot 003-003' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b3-l4.jpg', caption: 'Duetto Primo — Blk/Lot 003-004' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b3-l5.jpg', caption: 'Duetto Primo — Blk/Lot 003-005' },
+      { src: 'images/samples/deux-pointe-computation/duetto-primo-b3-l6.jpg', caption: 'Duetto Primo — Blk/Lot 003-006' },
+      { src: 'images/samples/deux-pointe-computation/duetto-tresor-b2-l4.jpg', caption: 'Duetto Tresor — Blk/Lot 002-004' },
+      { src: 'images/samples/deux-pointe-computation/duetto-tresor-b2-l9.jpg', caption: 'Duetto Tresor — Blk/Lot 002-009' },
+      { src: 'images/samples/deux-pointe-computation/duetto-tresor-b2-l10.jpg', caption: 'Duetto Tresor — Blk/Lot 002-010' },
+      { src: 'images/samples/deux-pointe-computation/gran-duetto-b1-l4.jpg', caption: 'Gran Duetto — Blk/Lot 001-004' },
+      { src: 'images/samples/deux-pointe-computation/gran-duetto-b3-l7.jpg', caption: 'Gran Duetto — Blk/Lot 003-007' },
+      { src: 'images/samples/deux-pointe-computation/gran-duetto-b3-l9.jpg', caption: 'Gran Duetto — Blk/Lot 003-009' },
+      { src: 'images/samples/deux-pointe-computation/gran-duetto-b3-l10.jpg', caption: 'Gran Duetto — Blk/Lot 003-010' },
+      { src: 'images/samples/deux-pointe-computation/gran-duetto-b3-l11.jpg', caption: 'Gran Duetto — Blk/Lot 003-011' },
+      { src: 'images/samples/deux-pointe-computation/gran-duetto-b3-l12.jpg', caption: 'Gran Duetto — Blk/Lot 003-012' },
+      { src: 'images/samples/deux-pointe-computation/gran-duetto-b3-l14.jpg', caption: 'Gran Duetto — Blk/Lot 003-014' }
+    ]
+  },
   'montreux': {
     name: 'Montreux Ville & Garden',
     photos: [
