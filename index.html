@@ -108,39 +108,61 @@
         <h3>Alpine Villas</h3>
         <p class="enclave-type">Condominium</p>
         <p class="enclave-desc">Mid-rise luxury condominiums (6&ndash;8 storeys) with Swiss-chalet design. Studio and 1-Bedroom units, typically 30&ndash;32 sqm. RFO and pre-selling towers (Bernese, Blanc, Brienz, Biel) from roughly &#8369;5.6M&ndash;&#8369;10M+. Near the estate entrance, across the commercial strip (Windmill Lausanne, Caf&eacute; Voi La, Ruined Project).</p>
+        <button class="enclave-sample-btn" type="button" data-project="alpine-villas">View Sample Photos <span aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="enclave-list-item">
         <h3>Lausanne</h3>
         <p class="enclave-type">Lots &amp; House and Lot</p>
         <p class="enclave-desc">Pre-selling and resale residential lots within Crosswinds' 24-hectare expansion, with some house-and-lot packages available. Lots run roughly 322&ndash;596 sqm (Phase 1), from &#8369;11.6M&ndash;&#8369;36M; house-and-lot packages from &#8369;26M&ndash;&#8369;33.5M+. Sits at the estate's highest elevation, overlooking Tagaytay hills, Laguna de Bay, and the Metro Manila skyline.</p>
+        <button class="enclave-sample-btn" type="button" data-project="lausanne">View Sample Photos <span aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="enclave-list-item">
         <h3>Grand Quartier</h3>
         <p class="enclave-type">Condominium (Condotel)</p>
         <p class="enclave-desc">Mid-rise luxury condominium (9 storeys) with Studio and 1-Bedroom units. Some towers operate as a condotel (Crosswinds Resort Suites).</p>
+        <button class="enclave-sample-btn" type="button" data-project="grand-quartier">View Sample Photos <span aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="enclave-list-item">
         <h3>Swiss Quadrille</h3>
         <p class="enclave-type">House and Lot (Quadruplex)</p>
         <p class="enclave-desc">Swiss-inspired townhomes with four attached units per structure. Typically 2&ndash;3 bedrooms, with an attic and balconies.</p>
+        <button class="enclave-sample-btn" type="button" data-project="swiss-quadrille">View Sample Photos <span aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="enclave-list-item">
         <h3>Deux Pointe</h3>
         <p class="enclave-type">House and Lot (Duplex / Duetto)</p>
         <p class="enclave-desc">Luxury duplexes &mdash; two homes sharing one structure &mdash; set on one of the highest points in Crosswinds.</p>
+        <button class="enclave-sample-btn" type="button" data-project="deux-pointe">View Sample Photos <span aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="enclave-list-item">
         <h3>Montreux Ville &amp; Garden</h3>
         <p class="enclave-type">Lot Only (resale House &amp; Lot available)</p>
         <p class="enclave-desc">Residential subdivision phases offering lots of roughly 300&ndash;400+ sqm for a custom-built Swiss chalet.</p>
+        <button class="enclave-sample-btn" type="button" data-project="montreux">View Sample Photos <span aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="enclave-list-item">
         <h3>Pine Grove, Peak View &amp; Cedar Brooks</h3>
         <p class="enclave-type">Lot Only (Custom Home Sites)</p>
         <p class="enclave-desc">Hillside lots: Pine Grove at roughly 225&ndash;600 sqm, while Peak View &amp; Cedar Brooks offer the largest lots (450&ndash;1,000 sqm) for custom-built luxury Swiss chalets.</p>
+        <button class="enclave-sample-btn" type="button" data-project="pine-grove">View Sample Photos <span aria-hidden="true">&rarr;</span></button>
       </div>
     </div>
   </section>
+
+  <!-- PHOTO MODAL (sample photos per enclave) -->
+  <div class="photo-modal" id="photoModal" aria-hidden="true">
+    <div class="pm-backdrop" data-close="photo"></div>
+    <div class="pm-panel">
+      <button class="pm-close" data-close="photo" aria-label="Close">&times;</button>
+      <h3 id="pmProjectName">Project Name</h3>
+      <div class="pm-stage">
+        <button class="pm-nav pm-prev" id="pmPrev" aria-label="Previous photo">&#10094;</button>
+        <div class="pm-img-wrap" id="pmImgWrap"></div>
+        <button class="pm-nav pm-next" id="pmNext" aria-label="Next photo">&#10095;</button>
+      </div>
+      <div class="pm-counter" id="pmCounter">1 / 1</div>
+    </div>
+  </div>
 
   <!-- PROJECT VIDEOS -->
   <section class="videos" id="videos">
@@ -195,9 +217,9 @@
 
   <!-- VIDEO MODAL -->
   <div class="video-modal" id="videoModal" aria-hidden="true">
-    <div class="vm-backdrop" data-close="1"></div>
+    <div class="vm-backdrop" data-close="video"></div>
     <div class="vm-panel">
-      <button class="vm-close" data-close="1" aria-label="Close">&times;</button>
+      <button class="vm-close" data-close="video" aria-label="Close">&times;</button>
       <button class="vm-back" id="vmBack" aria-label="Back to list">&larr; Back</button>
       <div class="vm-list-view" id="vmListView">
         <h3 id="vmProjectName">Project Name</h3>

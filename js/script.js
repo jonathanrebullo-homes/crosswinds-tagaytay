@@ -128,7 +128,7 @@ function closeVideoModal() {
 document.querySelectorAll('.video-project-card').forEach(card => {
   card.addEventListener('click', () => openProjectModal(card.dataset.project));
 });
-document.querySelectorAll('[data-close]').forEach(el => {
+document.querySelectorAll('[data-close="video"]').forEach(el => {
   el.addEventListener('click', closeVideoModal);
 });
 vmBack.addEventListener('click', () => {
@@ -139,4 +139,81 @@ vmBack.addEventListener('click', () => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && videoModal.classList.contains('open')) closeVideoModal();
+  if (e.key === 'Escape' && photoModal.classList.contains('open')) closePhotoModal();
+  if (e.key === 'ArrowLeft' && photoModal.classList.contains('open')) showPhoto(pmIndex - 1);
+  if (e.key === 'ArrowRight' && photoModal.classList.contains('open')) showPhoto(pmIndex + 1);
 });
+
+// Sample Photos data per enclave.
+// Each entry's "photos" array holds image paths under images/samples/<project-id>/.
+// Leave an empty array for an enclave whose sample photos are not uploaded yet.
+const PHOTO_PROJECTS = {
+  'alpine-villas': {
+    name: 'Alpine Villas',
+    photos: [
+      { src: 'images/samples/alpine-villas/site-development-plan.jpg', caption: 'Site Development Plan' },
+      { src: 'images/samples/alpine-villas/estates-map.jpg', caption: 'Estates Map' }
+    ]
+  },
+  'lausanne': { name: 'Lausanne', photos: [] },
+  'grand-quartier': { name: 'Grand Quartier', photos: [] },
+  'swiss-quadrille': { name: 'Swiss Quadrille', photos: [] },
+  'deux-pointe': { name: 'Deux Pointe', photos: [] },
+  'montreux': { name: 'Montreux Ville & Garden', photos: [] },
+  'pine-grove': { name: 'Pine Grove, Peak View & Cedar Brooks', photos: [] }
+};
+
+// Photo modal logic
+const photoModal = document.getElementById('photoModal');
+const pmProjectName = document.getElementById('pmProjectName');
+const pmImgWrap = document.getElementById('pmImgWrap');
+const pmCounter = document.getElementById('pmCounter');
+const pmPrev = document.getElementById('pmPrev');
+const pmNext = document.getElementById('pmNext');
+let pmPhotos = [];
+let pmIndex = 0;
+
+function openPhotoModal(projectId) {
+  const project = PHOTO_PROJECTS[projectId];
+  if (!project) return;
+  pmPhotos = project.photos;
+  pmProjectName.textContent = project.name;
+  photoModal.classList.add('open');
+  photoModal.setAttribute('aria-hidden', 'false');
+  showPhoto(0);
+}
+
+function showPhoto(index) {
+  if (!pmPhotos.length) {
+    pmImgWrap.innerHTML = '<div class="pm-soon"><strong>Photos coming soon</strong><br>Sample photos for this project are being uploaded.</div>';
+    pmCounter.textContent = '0 / 0';
+    pmPrev.disabled = true;
+    pmNext.disabled = true;
+    return;
+  }
+  pmIndex = Math.max(0, Math.min(index, pmPhotos.length - 1));
+  const photo = pmPhotos[pmIndex];
+  pmImgWrap.innerHTML = `<img src="${photo.src}" alt="${photo.caption || pmProjectName.textContent}">`;
+  requestAnimationFrame(() => {
+    const img = pmImgWrap.querySelector('img');
+    if (img) img.classList.add('pm-shown');
+  });
+  pmCounter.textContent = `${pmIndex + 1} / ${pmPhotos.length}`;
+  pmPrev.disabled = pmIndex === 0;
+  pmNext.disabled = pmIndex === pmPhotos.length - 1;
+}
+
+function closePhotoModal() {
+  photoModal.classList.remove('open');
+  photoModal.setAttribute('aria-hidden', 'true');
+  pmImgWrap.innerHTML = '';
+}
+
+document.querySelectorAll('.enclave-sample-btn').forEach(btn => {
+  btn.addEventListener('click', () => openPhotoModal(btn.dataset.project));
+});
+document.querySelectorAll('[data-close="photo"]').forEach(el => {
+  el.addEventListener('click', closePhotoModal);
+});
+pmPrev.addEventListener('click', () => showPhoto(pmIndex - 1));
+pmNext.addEventListener('click', () => showPhoto(pmIndex + 1));
