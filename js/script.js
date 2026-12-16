@@ -163,6 +163,48 @@ const PHOTO_PROJECTS = {
   'pine-grove': { name: 'Pine Grove, Peak View & Cedar Brooks', photos: [] }
 };
 
+// Sample Computation data per enclave.
+// Each entry's "photos" array holds scanned computation-sheet images (price list first, then per-unit samples).
+// Leave an empty array for an enclave whose sample computations are not uploaded yet.
+const COMPUTATION_PROJECTS = {
+  'alpine-villas': {
+    name: 'Alpine Villas',
+    photos: [
+      { src: 'images/samples/alpine-villas-computation/rfo-t1-t2-t3__avandgq3-pricelist.jpg', caption: 'RFO (T1, T2, T3) — Price List' },
+      { src: 'images/samples/alpine-villas-computation/rfo-t1-t2-t3__av-blanc-02f-000e.jpg', caption: 'RFO — Blanc 02F-000E' },
+      { src: 'images/samples/alpine-villas-computation/rfo-t1-t2-t3__av-blanc-04f-000k.jpg', caption: 'RFO — Blanc 04F-000K' },
+      { src: 'images/samples/alpine-villas-computation/rfo-t1-t2-t3__av-brienz-02f-000c.jpg', caption: 'RFO — Brienz 02F-000C' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-pricelist-ftm-dec.jpg', caption: 'Pre-Selling (Tower 5) — Price List' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-05f-000d.jpg', caption: 'Pre-Selling — Basel 05F-000D' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-05f-000g.jpg', caption: 'Pre-Selling — Basel 05F-000G' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-05f-00ef.jpg', caption: 'Pre-Selling — Basel 05F-00EF' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-0g1-000a.jpg', caption: 'Pre-Selling — Basel 0G1-000A' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-0g1-000c.jpg', caption: 'Pre-Selling — Basel 0G1-000C' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-0g2-000d.jpg', caption: 'Pre-Selling — Basel 0G2-000D' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-0g2-000e.jpg', caption: 'Pre-Selling — Basel 0G2-000E' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-0g2-000f.jpg', caption: 'Pre-Selling — Basel 0G2-000F' },
+      { src: 'images/samples/alpine-villas-computation/pre-selling-tower-5__basel-0gf-000g.jpg', caption: 'Pre-Selling — Basel 0GF-000G' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__biel-t4-pricelist.jpg', caption: 'On-Going (Tower 4) — Price List' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-03f-000f.jpg', caption: 'On-Going — Biel 03F-000F' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-03f-000h.jpg', caption: 'On-Going — Biel 03F-000H' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0g2-00aa.jpg', caption: 'On-Going — Biel 0G2-00AA' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0g3-000a.jpg', caption: 'On-Going — Biel 0G3-000A' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0g3-000b.jpg', caption: 'On-Going — Biel 0G3-000B' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0g3-000d.jpg', caption: 'On-Going — Biel 0G3-000D' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0gf-000c.jpg', caption: 'On-Going — Biel 0GF-000C' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0gf-000e.jpg', caption: 'On-Going — Biel 0GF-000E' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0gf-000f.jpg', caption: 'On-Going — Biel 0GF-000F' },
+      { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0gf-00aa.jpg', caption: 'On-Going — Biel 0GF-00AA' }
+    ]
+  },
+  'lausanne': { name: 'Lausanne', photos: [] },
+  'grand-quartier': { name: 'Grand Quartier', photos: [] },
+  'swiss-quadrille': { name: 'Swiss Quadrille', photos: [] },
+  'deux-pointe': { name: 'Deux Pointe', photos: [] },
+  'montreux': { name: 'Montreux Ville & Garden', photos: [] },
+  'pine-grove': { name: 'Pine Grove, Peak View & Cedar Brooks', photos: [] }
+};
+
 // Photo modal logic
 const photoModal = document.getElementById('photoModal');
 const pmProjectName = document.getElementById('pmProjectName');
@@ -173,11 +215,12 @@ const pmNext = document.getElementById('pmNext');
 let pmPhotos = [];
 let pmIndex = 0;
 
-function openPhotoModal(projectId) {
-  const project = PHOTO_PROJECTS[projectId];
+function openPhotoModal(projectId, kind) {
+  const source = kind === 'computation' ? COMPUTATION_PROJECTS : PHOTO_PROJECTS;
+  const project = source[projectId];
   if (!project) return;
   pmPhotos = project.photos;
-  pmProjectName.textContent = project.name;
+  pmProjectName.textContent = project.name + (kind === 'computation' ? ' — Sample Computation' : ' — Sample Photos');
   photoModal.classList.add('open');
   photoModal.setAttribute('aria-hidden', 'false');
   showPhoto(0);
@@ -185,7 +228,7 @@ function openPhotoModal(projectId) {
 
 function showPhoto(index) {
   if (!pmPhotos.length) {
-    pmImgWrap.innerHTML = '<div class="pm-soon"><strong>Photos coming soon</strong><br>Sample photos for this project are being uploaded.</div>';
+    pmImgWrap.innerHTML = '<div class="pm-soon"><strong>Coming soon</strong><br>This hasn’t been uploaded yet — check back shortly.</div>';
     pmCounter.textContent = '0 / 0';
     pmPrev.disabled = true;
     pmNext.disabled = true;
@@ -198,7 +241,7 @@ function showPhoto(index) {
     const img = pmImgWrap.querySelector('img');
     if (img) img.classList.add('pm-shown');
   });
-  pmCounter.textContent = `${pmIndex + 1} / ${pmPhotos.length}`;
+  pmCounter.textContent = `${pmIndex + 1} / ${pmPhotos.length}${photo.caption ? ' — ' + photo.caption : ''}`;
   pmPrev.disabled = pmIndex === 0;
   pmNext.disabled = pmIndex === pmPhotos.length - 1;
 }
@@ -210,7 +253,7 @@ function closePhotoModal() {
 }
 
 document.querySelectorAll('.enclave-sample-btn').forEach(btn => {
-  btn.addEventListener('click', () => openPhotoModal(btn.dataset.project));
+  btn.addEventListener('click', () => openPhotoModal(btn.dataset.project, btn.dataset.kind));
 });
 document.querySelectorAll('[data-close="photo"]').forEach(el => {
   el.addEventListener('click', closePhotoModal);
