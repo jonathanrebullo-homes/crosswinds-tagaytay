@@ -155,12 +155,38 @@ const PHOTO_PROJECTS = {
       { src: 'images/samples/alpine-villas/estates-map.jpg', caption: 'Estates Map' }
     ]
   },
-  'lausanne': { name: 'Lausanne', photos: [] },
+  'lausanne': {
+    name: 'Lausanne',
+    photos: [
+      { src: 'images/samples/lausanne/available-lots-map.jpg', caption: 'Available Lots Map' },
+      { src: 'images/samples/lausanne/render-1.jpg', caption: 'Log Cabin Perspective' },
+      { src: 'images/samples/lausanne/render-2.jpg', caption: 'Log Cabin Perspective' },
+      { src: 'images/samples/lausanne/render-3.jpg', caption: 'Log Cabin Perspective' },
+      { src: 'images/samples/lausanne/render-4.jpg', caption: 'Log Cabin Perspective' },
+      { src: 'images/samples/lausanne/render-5.jpg', caption: 'Lausanne Overview' },
+      { src: 'images/samples/lausanne/render-6.jpg', caption: 'Log Cabin Homes' },
+      { src: 'images/samples/lausanne/render-7.jpg', caption: 'Bloomfield' },
+      { src: 'images/samples/lausanne/render-8.jpg', caption: 'Events Place' }
+    ]
+  },
   'grand-quartier': { name: 'Grand Quartier', photos: [] },
   'swiss-quadrille': { name: 'Swiss Quadrille', photos: [] },
   'deux-pointe': { name: 'Deux Pointe', photos: [] },
-  'montreux': { name: 'Montreux Ville & Garden', photos: [] },
-  'pine-grove': { name: 'Pine Grove, Peak View & Cedar Brooks', photos: [] }
+  'montreux': {
+    name: 'Montreux Ville & Garden',
+    photos: [
+      { src: 'images/samples/montreux/site-development-plan.jpg', caption: 'Montreux Garden Site Development Plan' }
+    ]
+  },
+  'pine-grove': {
+    name: 'Pine Grove, Peak View & Cedar Brooks',
+    photos: [
+      { src: 'images/samples/pine-grove/cedar-brooks-site-development-plan.jpg', caption: 'Cedar Brooks Site Development Plan' },
+      { src: 'images/samples/pine-grove/cedar-brooks-blk2-lot4-aerial.jpg', caption: 'Cedar Brooks — Block 2, Lot 4 (Aerial)' },
+      { src: 'images/samples/pine-grove/cedar-brooks-blk2-lot4-ground.jpg', caption: 'Cedar Brooks — Block 2, Lot 4' },
+      { src: 'images/samples/pine-grove/cedar-brooks-blk3-lot7-aerial.jpg', caption: 'Cedar Brooks — Block 3, Lot 7 (Aerial)' }
+    ]
+  }
 };
 
 // Sample Computation data per enclave.
@@ -197,12 +223,48 @@ const COMPUTATION_PROJECTS = {
       { src: 'images/samples/alpine-villas-computation/on-going-tower-4__av-biel-0gf-00aa.jpg', caption: 'On-Going — Biel 0GF-00AA' }
     ]
   },
-  'lausanne': { name: 'Lausanne', photos: [] },
+  'lausanne': {
+    name: 'Lausanne',
+    photos: [
+      { src: 'images/samples/lausanne-computation/pricelist.jpg', caption: 'Price List' },
+      { src: 'images/samples/lausanne-computation/lau-001-0001.jpg', caption: 'Blk/Lot 001-0001' },
+      { src: 'images/samples/lausanne-computation/lau-001-0002.jpg', caption: 'Blk/Lot 001-0002' },
+      { src: 'images/samples/lausanne-computation/lau-001-0003.jpg', caption: 'Blk/Lot 001-0003' },
+      { src: 'images/samples/lausanne-computation/lau-001-0004.jpg', caption: 'Blk/Lot 001-0004' },
+      { src: 'images/samples/lausanne-computation/lau-001-0005.jpg', caption: 'Blk/Lot 001-0005' },
+      { src: 'images/samples/lausanne-computation/lau-001-0018.jpg', caption: 'Blk/Lot 001-0018' },
+      { src: 'images/samples/lausanne-computation/lau-001-0019.jpg', caption: 'Blk/Lot 001-0019' },
+      { src: 'images/samples/lausanne-computation/lau-001-0020.jpg', caption: 'Blk/Lot 001-0020' },
+      { src: 'images/samples/lausanne-computation/lau-002-0018.jpg', caption: 'Blk/Lot 002-0018' },
+      { src: 'images/samples/lausanne-computation/lau-002-0019.jpg', caption: 'Blk/Lot 002-0019' },
+      { src: 'images/samples/lausanne-computation/lau-002-0025.jpg', caption: 'Blk/Lot 002-0025' },
+      { src: 'images/samples/lausanne-computation/lau-003-0002.jpg', caption: 'Blk/Lot 003-0002' },
+      { src: 'images/samples/lausanne-computation/lau-006-0004.jpg', caption: 'Blk/Lot 006-0004' },
+      { src: 'images/samples/lausanne-computation/lau-006-0007.jpg', caption: 'Blk/Lot 006-0007' }
+    ]
+  },
   'grand-quartier': { name: 'Grand Quartier', photos: [] },
   'swiss-quadrille': { name: 'Swiss Quadrille', photos: [] },
   'deux-pointe': { name: 'Deux Pointe', photos: [] },
-  'montreux': { name: 'Montreux Ville & Garden', photos: [] },
-  'pine-grove': { name: 'Pine Grove, Peak View & Cedar Brooks', photos: [] }
+  'montreux': {
+    name: 'Montreux Ville & Garden',
+    photos: [
+      { src: 'images/samples/montreux-computation/pricelist.jpg', caption: 'Ready Lots — Price List' },
+      { src: 'images/samples/montreux-computation/montreux-001-0013.jpg', caption: 'Montreux Gardens — Blk/Lot 001-0013' },
+      { src: 'images/samples/montreux-computation/montreux-002-0012.jpg', caption: 'Montreux Gardens — Blk/Lot 002-0012' }
+    ]
+  },
+  'pine-grove': {
+    name: 'Pine Grove, Peak View & Cedar Brooks',
+    photos: [
+      { src: 'images/samples/pine-grove-computation/pricelist.jpg', caption: 'Ready Lots — Price List' },
+      { src: 'images/samples/pine-grove-computation/cedar-brooks-002-0004.jpg', caption: 'Cedar Brooks — Blk/Lot 002-0004' },
+      { src: 'images/samples/pine-grove-computation/cedar-brooks-003-0007.jpg', caption: 'Cedar Brooks — Blk/Lot 003-0007' },
+      { src: 'images/samples/pine-grove-computation/cedar-brooks-005-0001.jpg', caption: 'Cedar Brooks — Blk/Lot 005-0001' },
+      { src: 'images/samples/pine-grove-computation/cedar-brooks-005-0002.jpg', caption: 'Cedar Brooks — Blk/Lot 005-0002' },
+      { src: 'images/samples/pine-grove-computation/pine-grove-3-001-0032.jpg', caption: 'Pine Grove 3 — Blk/Lot 001-0032' }
+    ]
+  }
 };
 
 // Photo modal logic
