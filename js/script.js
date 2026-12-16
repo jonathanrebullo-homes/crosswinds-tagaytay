@@ -169,9 +169,30 @@ const PHOTO_PROJECTS = {
       { src: 'images/samples/lausanne/render-8.jpg', caption: 'Events Place' }
     ]
   },
-  'grand-quartier': { name: 'Grand Quartier', photos: [] },
+  'grand-quartier': {
+    name: 'Grand Quartier',
+    photos: [
+      { src: 'images/samples/grand-quartier/ground-floor.jpg', caption: 'Ground Floor Plan' },
+      { src: 'images/samples/grand-quartier/second-floor.jpg', caption: 'Second Floor Plan' },
+      { src: 'images/samples/grand-quartier/third-to-fourth-floor.jpg', caption: 'Third to Fourth Floor Plan' },
+      { src: 'images/samples/grand-quartier/fifth-floor.jpg', caption: 'Fifth Floor Plan' },
+      { src: 'images/samples/grand-quartier/amenity-floor.jpg', caption: 'Amenity Floor Plan' },
+      { src: 'images/samples/grand-quartier/typical-studio-unit.jpg', caption: 'Typical Studio Unit' },
+      { src: 'images/samples/grand-quartier/typical-1br-unit.jpg', caption: 'Typical 1-Bedroom Unit' }
+    ]
+  },
   'swiss-quadrille': { name: 'Swiss Quadrille', photos: [] },
-  'deux-pointe': { name: 'Deux Pointe', photos: [] },
+  'deux-pointe': {
+    name: 'Deux Pointe',
+    photos: [
+      { src: 'images/samples/deux-pointe/duetto-primo.jpg', caption: 'Duetto Primo' },
+      { src: 'images/samples/deux-pointe/duetto-primo-floor-layout.jpg', caption: 'Duetto Primo — House Layout' },
+      { src: 'images/samples/deux-pointe/duetto-tresor.jpg', caption: 'Duetto Tresor' },
+      { src: 'images/samples/deux-pointe/duetto-tresor-floor-layout.jpg', caption: 'Duetto Tresor — House Layout' },
+      { src: 'images/samples/deux-pointe/gran-duetto.jpg', caption: 'Gran Duetto' },
+      { src: 'images/samples/deux-pointe/gran-duetto-floor-layout.jpg', caption: 'Gran Duetto — House Layout' }
+    ]
+  },
   'montreux': {
     name: 'Montreux Ville & Garden',
     photos: [
@@ -243,7 +264,14 @@ const COMPUTATION_PROJECTS = {
       { src: 'images/samples/lausanne-computation/lau-006-0007.jpg', caption: 'Blk/Lot 006-0007' }
     ]
   },
-  'grand-quartier': { name: 'Grand Quartier', photos: [] },
+  'grand-quartier': {
+    name: 'Grand Quartier',
+    photos: [
+      { src: 'images/samples/grand-quartier-computation/pricelist.jpg', caption: 'Price List' },
+      { src: 'images/samples/grand-quartier-computation/gq3-05f-000e.jpg', caption: 'Floor/Unit 05F-000E' },
+      { src: 'images/samples/grand-quartier-computation/gq3-05f-000f.jpg', caption: 'Floor/Unit 05F-000F' }
+    ]
+  },
   'swiss-quadrille': { name: 'Swiss Quadrille', photos: [] },
   'deux-pointe': { name: 'Deux Pointe', photos: [] },
   'montreux': {
