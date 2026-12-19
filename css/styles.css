@@ -44,6 +44,12 @@ a{color:inherit;text-decoration:none;}
 .hero-brand-logo{display:block;margin:0 auto 18px;width:auto;height:auto;max-width:220px;max-height:52px;object-fit:contain;}
 .hero-content h1{font-size:clamp(42px,8vw,96px);color:var(--cream);letter-spacing:6px;line-height:1.05;margin-bottom:18px;}
 .hero-tagline{font-family:var(--serif-alt);font-style:italic;font-size:clamp(18px,2.4vw,26px);color:var(--cream);margin-bottom:32px;}
+.hero-price-note{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;}
+.price-chip{font-family:var(--sans);font-size:12px;letter-spacing:.3px;color:var(--cream);background:rgba(245,243,236,.12);border:1px solid rgba(245,243,236,.3);border-radius:999px;padding:6px 14px;}
+.price-chip strong{color:var(--gold);font-weight:600;}
+.price-note-disclaimer{width:100%;font-family:var(--sans);font-size:10.5px;color:rgba(245,243,236,.65);margin-top:6px;}
+@media (max-width:600px){.price-chip{font-size:11px;padding:5px 11px;}}
+@media (max-height:700px){.price-note-disclaimer{display:none;}}
 .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--cream);font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.75;z-index:2;}
 .scroll-cue::after{content:"";display:block;width:1px;height:28px;background:var(--gold);margin:8px auto 0;}
 
